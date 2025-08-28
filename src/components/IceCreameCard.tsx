@@ -7,8 +7,8 @@ export default function Card(props: {
   UrlImg: string;
   stock: number;
   price: number;
-  useCount;
-  usePrice;
+  useCount:any;
+  usePrice:any;
 }) {
   const [count, setCount] = useState(0);
   const [stock, setStock] = useState(props.stock);
@@ -22,8 +22,8 @@ export default function Card(props: {
           if (stock != 0) {
             setCount(count + 1);
             setStock(stock - 1);
-            props.useCount((c) => c + 1);
-            props.usePrice((p) => p + props.price);
+            props.useCount((c:number) => c + 1);
+            props.usePrice((p:number) => p + props.price);
           }
         }}
       >
@@ -34,8 +34,8 @@ export default function Card(props: {
           if (count != 0) {
             setCount(count - 1);
             setStock(stock + 1);
-            props.useCount((c) => c - 1);
-            props.usePrice((p) => p - props.price);
+            props.useCount((c: number) => c - 1);
+            props.usePrice((p:number) => p - props.price);
           }
         }}
       >
