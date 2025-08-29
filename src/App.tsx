@@ -69,27 +69,27 @@ function App() {
       <main>
         {!showInStockOnly
           ? Ice.map((ice) => (
-              <Card
-                key={ice.nameIceCream}
-                nameIceCream={ice.nameIceCream}
-                UrlImg={ice.UrlImg}
-                price={ice.price}
-                stock={ice.stock}
-                useCount={setCount}
-                usePrice={setPrice}
-              />
-            ))
+            <Card
+              key={ice.nameIceCream}
+              nameIceCream={ice.nameIceCream}
+              UrlImg={ice.UrlImg}
+              price={ice.price}
+              stock={ice.stock}
+              useCount={setCount}
+              usePrice={setPrice}
+            />
+          ))
           : Ice.filter((ice) => ice.stock).map((ice) => (
-              <Card
-                key={ice.nameIceCream}
-                nameIceCream={ice.nameIceCream}
-                UrlImg={ice.UrlImg}
-                price={ice.price}
-                stock={ice.stock}
-                useCount={setCount}
-                usePrice={setPrice}
-              />
-            ))}
+            <Card
+              key={ice.nameIceCream}
+              nameIceCream={ice.nameIceCream}
+              UrlImg={ice.UrlImg}
+              price={ice.price}
+              stock={ice.stock}
+              useCount={setCount}
+              usePrice={setPrice}
+            />
+          ))}
       </main>
       <footer>
         <Cart count={count} price={price} />

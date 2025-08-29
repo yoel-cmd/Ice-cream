@@ -1,15 +1,8 @@
 import { useState } from "react";
-// import "../style/style.css"
 import "../App.css";
+import type { CardProp } from "../interface/card.ts";
 
-export default function Card(props: {
-  nameIceCream: string;
-  UrlImg: string;
-  stock: number;
-  price: number;
-  useCount:any;
-  usePrice:any;
-}) {
+export default function Card(props: CardProp) {
   const [count, setCount] = useState(0);
   const [stock, setStock] = useState(props.stock);
   return (
