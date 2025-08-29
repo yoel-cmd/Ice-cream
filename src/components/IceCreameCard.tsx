@@ -1,15 +1,8 @@
 import { useState } from "react";
-// import "../style/style.css"
 import "../App.css";
+import type { CardProp } from "../interface/card.ts";
 
-export default function Card(props: {
-  nameIceCream: string;
-  UrlImg: string;
-  stock: number;
-  price: number;
-  useCount:any;
-  usePrice:any;
-}) {
+export default function Card(props: CardProp) {
   const [count, setCount] = useState(0);
   const [stock, setStock] = useState(props.stock);
   return (
@@ -21,9 +14,13 @@ export default function Card(props: {
         onClick={() => {
           if (stock != 0) {
             setCount(count + 1);
-            setStock(stock - 1);
+            setStock(stock - 1);            
             props.useCount((c:number) => c + 1);
             props.usePrice((p:number) => p + props.price);
+          }
+          else{
+            alert("Out of stock");
+            
           }
         }}
       >
@@ -36,6 +33,9 @@ export default function Card(props: {
             setStock(stock + 1);
             props.useCount((c: number) => c - 1);
             props.usePrice((p:number) => p - props.price);
+          }
+          else{
+            alert("You can't reduce the count less than 0");
           }
         }}
       >
