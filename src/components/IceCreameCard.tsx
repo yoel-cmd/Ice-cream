@@ -14,7 +14,7 @@ export default function Card(props: CardProp) {
         onClick={() => {
           if (stock != 0) {
             setCount(count + 1);
-            setStock(stock - 1);
+            setStock(stock - 1);            
             props.useCount((c:number) => c + 1);
             props.usePrice((p:number) => p + props.price);
           }
@@ -27,6 +27,7 @@ export default function Card(props: CardProp) {
           if (count != 0) {
             setCount(count - 1);
             setStock(stock + 1);
+      
             props.useCount((c: number) => c - 1);
             props.usePrice((p:number) => p - props.price);
           }
