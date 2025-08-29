@@ -58,13 +58,7 @@ function App() {
     <>
       <header>
         <Logo logo="Ice-Cream Kiosk" />
-        <button
-          onClick={() => {
-            setval((prev) => !prev);
-          }}
-        >
-          Filter
-        </button>
+        
       </header>
       <main>
         {!showInStockOnly

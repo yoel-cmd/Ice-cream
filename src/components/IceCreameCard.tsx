@@ -18,6 +18,10 @@ export default function Card(props: CardProp) {
             props.useCount((c:number) => c + 1);
             props.usePrice((p:number) => p + props.price);
           }
+          else{
+            alert("Out of stock");
+            
+          }
         }}
       >
         +
@@ -27,9 +31,11 @@ export default function Card(props: CardProp) {
           if (count != 0) {
             setCount(count - 1);
             setStock(stock + 1);
-      
             props.useCount((c: number) => c - 1);
             props.usePrice((p:number) => p - props.price);
+          }
+          else{
+            alert("You can't reduce the count less than 0");
           }
         }}
       >
